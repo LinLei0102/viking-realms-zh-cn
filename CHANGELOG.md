@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- Add real game favicon metadata for ScriptCat store icon.
+- First ScriptCat release with native script menu, complete rune/badge catalog, and anti-flicker fixes.
+
 ## 1.2.0
 
 - Complete Simplified Chinese userscript for Viking Realms (Tampermonkey / ScriptCat).
