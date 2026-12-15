@@ -38,6 +38,14 @@ https://raw.githubusercontent.com/LinLei0102/viking-realms-zh-cn/main/viking-rea
 - 本仓库只分发汉化脚本及文档，不包含游戏源码、美术、音频、地图数据或服务器接口数据。
 - 玩家名、聊天内容、可编辑区域及未收录的未知英文保留原文。
 
+## 自动发布与版本管理
+
+- `git config core.hooksPath .githooks` 启用仓库 hooks。
+- `pre-commit`：对 `viking-realms.zh-CN.user.js` 执行 `node --check`；当脚本相对 HEAD 有改动且版本未递增时，自动递增 patch 版本并同步 `@version`、内嵌 `DATA.version`、`VERSION` fallback 后重新暂存。
+- `pre-push`：仅当推送 `main` 且发布脚本有变化时调用 `tools/scriptcat-sync.mjs`，比较 ScriptCat 远程版本后 `PUT` 更新脚本。
+- GitHub Actions「Validate userscript and sync ScriptCat」：push 到 main 时先做脚本与工具语法校验，再用仓库 Secret `SCRIPT_CAT_KEY` 自动同步 ScriptCat；脚本未变化时跳过。
+- 本地凭据优先读环境变量 `SCRIPT_CAT_KEY` / `SCRIPT_CAT_ID`，否则从本机 game-localization Skill 的发布参考文档内存读取；任何密钥都不写入仓库或用户脚本。
+
 ## 开发
 
 该仓库 `main` 分支顶层 `viking-realms.zh-CN.user.js` 为可直接安装的发行文件。版本历史见 [CHANGELOG.md](CHANGELOG.md)。
