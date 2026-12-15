@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.2
+
+- Add pre-commit JavaScript validation and automatic patch version bump across `@version`, embedded `DATA.version` and `VERSION` fallback.
+- Add pre-push ScriptCat synchronization, GitHub Actions validation/sync workflow, and an encrypted repository secret for the API key.
+- Verified end-to-end: local commit auto-bumped 1.2.1 to 1.2.2; pushing synced ScriptCat script 9646; invalid JavaScript is blocked.
+
 ## 1.2.1
 
 - Add real game favicon metadata for ScriptCat store icon.
